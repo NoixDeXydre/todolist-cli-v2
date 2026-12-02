@@ -37,6 +37,21 @@ permissions:
   pull-requests: read # allows SonarQube to decorate PRs with analysis results
 
 jobs:
+  
+  Tests:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Setup JDK
+    - uses: actions/setup-java@v6.2.0
+      with:
+        java-version: '17'
+        distribution: "temurin"
+          
+    - name: Build Maven
+      run: mvn test
+      
+  
   Analysis:
     runs-on: ubuntu-latest
 
