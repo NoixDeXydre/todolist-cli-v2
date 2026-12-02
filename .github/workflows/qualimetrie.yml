@@ -61,6 +61,9 @@ jobs:
             
     - name: Build Maven
       run: mvn test --file pom.xml
+      
+    - name: Generate Jacoco reporter
+      run: mvn jacoco:report 
 
     - name: jacoco-reporter
       uses: PavanMudigonda/jacoco-reporter@v5.2.1
