@@ -42,21 +42,24 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Setup JDK
-    - uses: actions/setup-java@v6.2.0
-      with:
-        java-version: '17'
-        distribution: "temurin"
-          
-    - name: Build Maven
-      run: mvn test
+      
       
   
-  Analysis:
+  Projet:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Analyze with SonarQube
+
+      name: Setup JDK
+      uses: actions/setup-java@v6.2.0
+      with:
+        java-version: '17'
+        distribution: "temurin"
+            
+      name: Build Maven
+      run: mvn test
+      
+      name: Analyze with SonarQube
 
         # You can pin the exact commit or the version.
         # uses: SonarSource/sonarqube-scan-action@v1.1.0
