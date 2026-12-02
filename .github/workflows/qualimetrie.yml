@@ -62,6 +62,15 @@ jobs:
     - name: Build Maven
       run: mvn test --file pom.xml
 
+    - name: jacoco-reporter
+      uses: PavanMudigonda/jacoco-reporter@v5.2.1
+      with:
+        coverage_results_path: target/site/jacoco/jacoco.xml
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        
+    - name: Ajouter le rapport de couverture à GitHub Summary
+      run: echo "${{ steps.jacoco-reporter.outputs.coverageSummary }}" >> $GITHUB_STEP_SUMMARY
+
     - name: Analyze with SonarQube
 
     # You can pin the exact commit or the version.
