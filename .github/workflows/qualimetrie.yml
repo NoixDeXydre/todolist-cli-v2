@@ -50,7 +50,7 @@ jobs:
         distribution: "temurin"
             
     - name: Build Maven
-      run: mvn test
+      run: mvn test --file pom.xml
 
     - name: Analyze with SonarQube
 
